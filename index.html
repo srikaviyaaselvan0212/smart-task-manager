@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskWise AI | Smart Task Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">TW</div>
+                <div>
+                    <h1>TaskWise AI</h1>
+                    <p>Your Intelligent Task Management Assistant</p>
+                </div>
+            </div>
+            <div class="header-tag">✦ SMART PRODUCTIVITY</div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h2>Manage your day smarter.</h2>
+                <p>Organize your studies, work and personal goals in one place.</p>
+            </div>
+            <div class="today-date" id="todayDate"></div>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon blue">▤</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p>All your tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon orange">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Waiting to start</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <span class="stat-icon cyan">↗</span>
+                </div>
+                <h2 id="progressTasks">0</h2>
+                <p>Currently working</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished</p>
+            </div>
+
+        </section>
+
+        <!-- AI RECOMMENDATION -->
+
+        <section class="ai-panel">
+
+            <div class="ai-symbol">✦</div>
+
+            <div class="ai-content">
+                <span class="eyebrow">AI SMART ASSISTANT</span>
+                <h2>Today's Smart Recommendation</h2>
+                <h3 id="aiTitle">Analyzing your tasks...</h3>
+                <p id="aiMessage">
+                    Your AI assistant will recommend the most important task.
+                </p>
+            </div>
+
+            <div class="ai-label">AI POWERED</div>
+
+        </section>
+
+        <!-- ADD TASK FORM -->
+
+        <section class="panel form-panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STAY ORGANIZED</span>
+                    <h2>Create a New Task</h2>
+                    <p>Add your study, office or personal activities.</p>
+                </div>
+                <div class="heading-icon">＋</div>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="form-group full-width">
+                    <label for="title">Task Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Complete Python project"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Write a short description..."
+                    ></textarea>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Study">Study</option>
+                            <option value="Office">Office</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" required>
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDate">Deadline</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    + Add New Task
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- TASK LIST -->
+
+        <section class="panel tasks-panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PRODUCTIVITY</span>
+                    <h2>My Tasks</h2>
+                    <p>View, update and manage your activities.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Study">Study</option>
+                    <option value="Office">Office</option>
+                    <option value="Personal">Personal</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div id="taskList">
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task to get started!</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 TaskWise AI | Smart Planning. Better Productivity.</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
